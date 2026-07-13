@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Guard against the missing-source regression noted in docs/CODEBASE_REVIEW.md:
+# a plain lint + build on every PR fails fast if the app can't compile.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+        env:
+          # Build must succeed without secrets; the app degrades to demo mode
+          # when Supabase env vars are absent.
+          NEXT_TELEMETRY_DISABLED: "1"
