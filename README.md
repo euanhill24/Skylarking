@@ -1,46 +1,23 @@
 # Skylarking
 
-A community coffee journal for [Skylark Coffee](https://skylark.coffee) — the world's only 100% non-profit specialty coffee roastery.
+A community coffee journal for [Skylark Coffee](https://skylark.coffee), the world's only 100% non‑profit specialty coffee roastery. Browse the coffees Skylark is roasting now and has roasted in the past, rate them, and record your own tasting notes on an interactive flavour wheel.
 
-Browse current and historic coffees, rate them, and submit tasting notes via an interactive SCA flavor wheel.
+## What it does
 
-## Tech Stack
+- **Coffee catalogue** — current and historic Skylark coffees, kept up to date automatically
+- **Rate & review** — score a coffee and leave your tasting notes
+- **Interactive SCA flavour wheel** — pick out what you taste on the standard Specialty Coffee Association wheel
+- **Stays current on its own** — a daily job refreshes the catalogue from Skylark's shop
 
-- **Framework:** Next.js 16 (App Router) + React 19
-- **Styling:** Tailwind CSS v4
-- **Animation:** Custom Canvas (boid murmuration)
-- **Visualization:** D3.js (tasting wheel)
-- **Database:** Supabase (PostgreSQL + Storage)
-- **Deployment:** Vercel
-- **Scraper:** GitHub Actions (daily cron)
+## Built with
 
-## Getting Started
+Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · D3.js (the tasting wheel) · a custom canvas boid‑murmuration animation · Supabase (Postgres + storage) · a daily GitHub Actions scraper · deployed on Vercel
 
-1. Clone the repo
-2. Copy `.env.local.example` to `.env.local` and fill in Supabase credentials
-3. Run database migrations in Supabase SQL editor (files in `supabase/migrations/`)
-4. Create a `coffee-images` storage bucket in Supabase (public)
+## Running locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Scraper
-
-The scraper runs daily via GitHub Actions. To run manually:
-
-```bash
-npx tsx src/lib/scraper/run.ts
-```
-
-Requires `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` environment variables.
-
-## Project Structure
-
-- `src/app/` — Next.js pages (landing, catalog, coffee detail)
-- `src/components/` — React components (catalog, detail, tasting wheel, landing)
-- `src/data/` — Static SCA flavor wheel data
-- `src/lib/` — Utilities (Supabase clients, scraper, boid simulation, wheel math)
-- `supabase/migrations/` — Database schema SQL files
-- `.github/workflows/` — CI and daily scraper cron
+Copy `.env.local.example` to `.env.local` and add your Supabase credentials, then run the SQL in `supabase/migrations/` and create a public `coffee-images` storage bucket. The catalogue scraper can be run by hand with `npx tsx src/lib/scraper/run.ts`.
